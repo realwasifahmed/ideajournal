@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    @apply bg-background text-text-primary antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+}
+
+/* TipTap Editor Styles - Full Featured */
+@layer components {
+  .ProseMirror {
+    @apply outline-none;
+  }
+
+  .ProseMirror p {
+    @apply my-1.5 leading-relaxed text-text-primary;
+  }
+
+  .ProseMirror h1 {
+    @apply mb-3 mt-5 text-2xl font-semibold tracking-tight text-text-primary;
+  }
+
+  .ProseMirror h2 {
+    @apply mb-2 mt-4 text-xl font-semibold tracking-tight text-text-primary;
+  }
+
+  .ProseMirror h3 {
+    @apply mb-2 mt-3 text-lg font-semibold tracking-tight text-text-primary;
+  }
+
+  .ProseMirror ul {
+    @apply my-2 list-disc pl-5;
+  }
+
+  .ProseMirror ol {
+    @apply my-2 list-decimal pl-5;
+  }
+
+  .ProseMirror li {
+    @apply my-0.5;
+  }
+
+  .ProseMirror blockquote {
+    @apply my-2 border-l-4 border-brand/30 pl-4 italic text-text-secondary;
+  }
+
+  .ProseMirror pre {
+    @apply my-2 rounded-md bg-slate-100 p-3 text-xs text-text-primary;
+  }
+
+  .ProseMirror code {
+    @apply rounded bg-slate-100 px-1 py-0.5 text-xs text-text-primary;
+  }
+
+  .ProseMirror a {
+    @apply text-brand underline underline-offset-2;
+  }
+
+  .ProseMirror img {
+    @apply my-2 max-h-64 rounded-md object-contain;
+  }
+
+  .ProseMirror hr {
+    @apply my-4 border-border;
+  }
+
+  .ProseMirror table {
+    @apply my-2 w-full border-collapse text-sm;
+  }
+
+  .ProseMirror th,
+  .ProseMirror td {
+    @apply border border-border px-3 py-1.5;
+  }
+
+  .ProseMirror th {
+    @apply bg-slate-50 font-semibold;
+  }
+
+  .ProseMirror .is-empty::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left text-text-tertiary;
+    height: 0;
+  }
+
+  @keyframes ProseMirror-cursor-blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+}
+
+/* Driver.js Onboarding Tour — Custom Theme */
+.idea-journal-tour {
+  @apply rounded-lg border border-border bg-surface p-0 shadow-lg;
+  max-width: 360px !important;
+}
+
+.idea-journal-tour .driver-popover-title {
+  @apply px-4 pt-4 text-base font-semibold tracking-tight text-text-primary;
+}
+
+.idea-journal-tour .driver-popover-description {
+  @apply px-4 pb-2 text-sm leading-relaxed text-text-secondary;
+}
+
+.idea-journal-tour .driver-popover-progress-text {
+  @apply px-4 text-xs text-text-tertiary;
+}
+
+.idea-journal-tour .driver-popover-navigation-btns {
+  @apply flex items-center justify-end gap-2 px-4 pb-4 pt-2;
+}
+
+.idea-journal-tour .driver-popover-prev-btn {
+  @apply rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-slate-50;
+}
+
+.idea-journal-tour .driver-popover-next-btn {
+  @apply rounded-md bg-brand px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brand/90;
+}
+
+.idea-journal-tour .driver-popover-close-btn {
+  @apply absolute right-3 top-3 text-text-tertiary transition-colors hover:text-text-primary;
+}
+
+/* Stage highlight */
+.driver-active-element {
+  @apply rounded-md;
+}
